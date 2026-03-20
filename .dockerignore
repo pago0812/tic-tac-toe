@@ -1,0 +1,7 @@
+node_modules
+tests
+.git
+.gitignore
+openspec
+*.md
+.DS_Store

@@ -1,0 +1,18 @@
+{
+  "name": "tic-tac-toe-online",
+  "version": "1.0.0",
+  "description": "Real-time online multiplayer tic-tac-toe",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.4"
+  },
+  "devDependencies": {
+    "jest": "^30.3.0",
+    "socket.io-client": "^4.8.3"
+  }
+}

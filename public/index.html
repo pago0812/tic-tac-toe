@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HOME SCREEN -->
+  <div id="home-screen" class="screen active">
+    <div class="home-content">
+      <h1 class="game-title">TIC TAC TOE</h1>
+      <p class="tagline">Enter the digital arena. Claim your legacy in the world's most kinetic game.</p>
+
+      <div class="identity-section">
+        <label class="section-label">PLAYER IDENTITY</label>
+        <input type="text" id="handle-input" class="handle-input" placeholder="Enter your handle..." maxlength="20">
+        <div id="handle-error" class="handle-error"></div>
+      </div>
+
+      <button id="join-btn" class="btn-primary">
+        <span class="material-symbols-outlined">bolt</span>
+        JOIN OPEN ROOM
+      </button>
+
+      <div id="waiting-message" class="waiting-message hidden">
+        <div class="waiting-spinner"></div>
+        <span>Waiting for opponent...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+
+    <!-- Score Panel -->
+    <div class="score-panel">
+      <div class="player-score player-x">
+        <div class="player-mark x-mark">
+          <span class="material-symbols-outlined">close</span>
+        </div>
+        <div class="player-info">
+          <div class="player-handle" id="player-x-handle">Player X</div>
+          <div class="player-score-value" id="player-x-score">0</div>
+        </div>
+        <div class="turn-label" id="player-x-turn">YOUR TURN</div>
+        <div class="active-badge" id="player-x-badge">ACTIVE TURN</div>
+      </div>
+
+      <div class="vs-divider">
+        <span id="vs-text">VS</span>
+        <div id="match-over-display" class="match-over-display hidden">
+          <span class="material-symbols-outlined trophy-icon">emoji_events</span>
+          <span class="win-text">WIN!</span>
+          <span class="match-over-text">MATCH OVER</span>
+        </div>
+      </div>
+
+      <div class="player-score player-o">
+        <div class="player-mark o-mark">
+          <span class="material-symbols-outlined">circle</span>
+        </div>
+        <div class="player-info">
+          <div class="player-handle" id="player-o-handle">Player O</div>
+          <div class="player-score-value" id="player-o-score">0</div>
+        </div>
+        <div class="turn-label" id="player-o-turn">WAITING</div>
+        <div class="active-badge hidden" id="player-o-badge">ACTIVE TURN</div>
+      </div>
+    </div>
+
+    <!-- Game Grid -->
+    <div class="grid-pit">
+      <div class="grid" id="grid">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+      <!-- Winning line overlay -->
+      <svg class="win-line-svg" id="win-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line id="win-line" x1="0" y1="0" x2="0" y2="0" />
+      </svg>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="game-actions">
+      <button id="resign-btn" class="btn-ghost">Resign Match</button>
+    </div>
+
+    <!-- Back to Home (visible after game ends) -->
+    <button id="back-home-btn" class="btn-ghost hidden">Back to Home</button>
+  </div>
+
+  <!-- VICTORY DIALOG -->
+  <div id="victory-dialog" class="dialog-overlay hidden">
+    <div class="dialog">
+      <span class="material-symbols-outlined dialog-icon" id="victory-icon">emoji_events</span>
+      <h2 class="dialog-heading" id="victory-heading">VICTORY!</h2>
+      <p class="dialog-text" id="victory-text">A champion has conquered the electric grid.</p>
+      <button id="play-again-btn" class="btn-primary">Play Another Match</button>
+      <button id="exit-home-btn" class="btn-ghost">Exit to Home</button>
+    </div>
+  </div>
+
+  <!-- DRAW DIALOG -->
+  <div id="draw-dialog" class="dialog-overlay hidden">
+    <div class="dialog">
+      <span class="material-symbols-outlined dialog-icon draw-icon">balance</span>
+      <h2 class="dialog-heading">DRAW!</h2>
+      <p class="dialog-text">The grid is full. Neither player claimed victory.</p>
+      <button id="draw-play-again-btn" class="btn-primary">Play Another Match</button>
+      <button id="draw-exit-home-btn" class="btn-ghost">Exit to Home</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION (opponent disconnect) -->
+  <div id="notification" class="notification hidden">
+    <span id="notification-text"></span>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
